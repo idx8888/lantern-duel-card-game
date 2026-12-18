@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Duel — a three-lane card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- drifting lanterns behind the table -->
+  <div id="lanterns" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> LANTERN&nbsp;DUEL</div>
+    <div id="round-banner">Round 1</div>
+    <div class="top-actions">
+      <button id="btn-help" class="ghost-btn" title="How to play (H)">? How to play</button>
+      <button id="btn-mute" class="ghost-btn" title="Sound on/off (M)">♪ Sound</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <aside id="rail">
+      <section class="hero-panel foe" id="foe-panel">
+        <div class="hero-head"><span class="avatar foe-avatar">☾</span>
+          <div><div class="hero-name">The Keeper</div><div class="hero-sub" id="foe-sub">AI opponent</div></div>
+          <div class="life" id="foe-life">♥ 20</div>
+        </div>
+        <div class="life-bar"><div id="foe-life-fill"></div></div>
+        <div class="hero-stats" id="foe-stats"></div>
+        <div id="intent" title="What the Keeper is planning this round"></div>
+      </section>
+
+      <section id="log-wrap">
+        <div class="log-title">Duel log</div>
+        <ol id="log"></ol>
+      </section>
+
+      <section class="hero-panel you" id="you-panel">
+        <div class="hero-head"><span class="avatar you-avatar">☀</span>
+          <div><div class="hero-name">You</div><div class="hero-sub">Lantern bearer</div></div>
+          <div class="life" id="you-life">♥ 20</div>
+        </div>
+        <div class="life-bar"><div id="you-life-fill"></div></div>
+        <div class="hero-stats" id="you-stats"></div>
+        <div id="energy" title="Energy: spend it to play cards"></div>
+        <button id="btn-end">End turn&nbsp;⏎</button>
+        <div id="hint">Pick a card, then a lane.</div>
+      </section>
+    </aside>
+
+    <section id="board">
+      <div id="foe-hand" class="hand foe-hand" aria-label="The Keeper's hand"></div>
+      <div id="foe-lanes" class="lanes"></div>
+      <div id="clash-line"><span>⚔&nbsp; the clash &nbsp;⚔</span></div>
+      <div id="you-lanes" class="lanes"></div>
+      <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
+    </section>
+  </main>
+
+  <div id="fx" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+
+  <!-- title / help / end overlays share one shell -->
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
